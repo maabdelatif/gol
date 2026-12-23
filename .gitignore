@@ -5,3 +5,7 @@ __pycache__
 *.pyproj
 .vs
 venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/

@@ -1,0 +1,29 @@
+[project]
+name = "game-of-life"
+version = "0.1.0"
+description = "Conway's Game of Life, rendered live with matplotlib"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["matplotlib>=3.10", "numpy>=2.1"]
+
+[project.scripts]
+game-of-life = "game_of_life.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_display.py" = ["E402"] # the backend must be set before importing pyplot
